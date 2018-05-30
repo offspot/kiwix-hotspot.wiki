@@ -1,0 +1,172 @@
+`pibox-installer` as well as `ansiblecube` inside it depends on a number of external files which are downloaded and used during the installation process.
+
+This document is a list of such files, their use and how to create/update them when that's available.
+
+## QEMU kernel (pibox)
+
+* `/dev/pibox-installer-vexpress-boot.zip`
+
+Faster than the stock kernel on modern hosts.
+
+Support up to 4 cores and 30GiB or RAM.
+
+See [README.md](https://framagit.org/ideascube/pibox-installer/blob/master/README.md) for details on how to update it.
+
+## Static QEMU (pibox)
+
+* `/dev/qemu-2.12.0-linux-x86_64.tar.gz`
+
+Used in `.gitlab-ci.yml` to skip the compilation step of QEMU.
+
+Stock QEMU compiled statically for linux `x86_64`.
+
+## Custom `ideascube` build (ansiblecube)
+
+* `/dev/ideascube_0.37.2_armhf.deb`
+
+A deb of `ideascube` with our patches:
+
+* move zim from `--package-cache` instead of copying.
+* `--skip-sha256` option.
+* Debian stretch package (python3.5).
+
+Use *rgaudin/ideascube* until those patches gets integrated upstream.
+
+## Exfat Kernel modules (ansiblecube)
+
+* `/dev/exfat_4.14.34.tar`
+
+A pair of [exfat-nofuse](https://github.com/dorimanx/exfat-nofuse) kernel modules for the raspberryPi.
+
+* Compiled against the same kernel tree as the raspbian kernel in use.
+* Archive contains module for the two rPi flavors: regular (Pi2) and `-v7` (Pi3)
+
+### Creation steps
+
+You can alternatively compile the modules on raspberry hardware running the same raspbian version you are targetting. You will need to do it twice thought (first on a Pi2 then on a P3) and copy the modules from there.
+
+The following instructions are for a cross-compilation.
+
+* Get kernel commit from `.info` file of raspbian-liste `curl http://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2018-04-19/2018-04-18-raspbian-stretch-lite.info`
+
+* Download the raspberry version of the kernel for that commit
+
+``` sh
+wget https://github.com/raspberrypi/linux/archive/f70eae405b5d75f7c41ea300b9f790656f99a203.zip
+unzip f70eae405b5d75f7c41ea300b9f790656f99a203.zip
+mv linux-f70eae405b5d75f7c41ea300b9f790656f99a203/ linux-4.14.34
+cd linux-4.14.34
+```
+
+* Download exfat-nofuse and place it in tree
+
+``` sh
+wget https://github.com/dorimanx/exfat-nofuse/archive/master.zip
+unzip master.zip
+mv exfat-nofuse-master/ fs/exfat
+```
+
+* Add exfat to `fs/Makefile` `obj-$(CONFIG_EXFAT_FS)          += exfat/`
+* Add exfat to `fs/Kconfig` (in filesystems section) `source "fs/exfat/Kconfig"`
+
+#### RaspberryPi 2
+
+``` sh
+mkdir -p ../pi2
+kernel="kernel"
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- bcmrpi_defconfig
+```
+
+Edit `.config`
+
+```
+CONFIG_EXFAT_FS=m
+CONFIG_EXFAT_DISCARD=y
+CONFIG_EXFAT_DELAYED_SYNC=n
+CONFIG_EXFAT_KERNEL_DEBUG=n
+CONFIG_EXFAT_DEBUG_MSG=n
+CONFIG_EXFAT_DEFAULT_CODEPAGE=437
+CONFIG_EXFAT_DEFAULT_IOCHARSET="utf8"
+```
+
+Compile modules
+
+`make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- modules`
+
+Install files
+
+`make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- INSTALL_MOD_PATH=../pi2 modules_install`
+
+#### RaspberryPi 3
+
+``` sh
+mkdir -p ../pi3
+kernel="kernel7"
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- bcm2709_defconfig
+```
+
+Edit `.config`
+
+```
+CONFIG_EXFAT_FS=m
+CONFIG_EXFAT_DISCARD=y
+CONFIG_EXFAT_DELAYED_SYNC=n
+CONFIG_EXFAT_KERNEL_DEBUG=n
+CONFIG_EXFAT_DEBUG_MSG=n
+CONFIG_EXFAT_DEFAULT_CODEPAGE=437
+CONFIG_EXFAT_DEFAULT_IOCHARSET="utf8"
+```
+
+Compile modules
+
+`make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- modules`
+
+Install files
+
+`make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- INSTALL_MOD_PATH=../pi3 modules_install`
+
+#### Prepare archive
+
+``` sh
+cp ../pi2/lib/modules/4.14.34/kernel/fs/exfat/exfat.ko exfat_4.14.34.ko
+cp ../pi3/lib/modules/4.14.34-v7/kernel/fs/exfat/exfat.ko exfat_4.14.34-v7.ko
+tar cvf exfat_4.14.34.tar exfat_4.14.34*.ko
+```
+
+## Content-related (ansiblecube)
+
+Most content downloads are available through [our mirror](http://download.kiwix.org).
+
+### Ka-Lite (`/other/kalite`)
+
+* [`videos_en_0.17.tar`](http://download.kiwix.org/other/kalite/videos_en_0.17.tar) `44G`
+* [`videos_fr_0.17.tar`](http://download.kiwix.org/other/kalite/videos_fr_0.17.tar) `11G`
+* [`videos_es_0.17.tar`](http://download.kiwix.org/other/kalite/videos_es_0.17.tar) `21G`
+* [`langpack_en_0.17.zip`](http://download.kiwix.org/other/kalite/langpack_en_0.17.zip) `887M`
+* [`langpack_fr_0.17.zip`](http://download.kiwix.org/other/kalite/langpack_fr_0.17.zip) `97M`
+* [`langpack_es_0.17.zip`](http://download.kiwix.org/other/kalite/langpack_es_0.17.zip) `89M`
+
+Language packs are copies of the stock KA-Lite version [available here](http://pantry.learningequality.org/downloads/ka-lite/0.17/content/contentpacks/).
+
+Videos tar files are archives of the extracted videos (folder) [available as torrents](http://pantry.learningequality.org/downloads/ka-lite/0.17/content/).
+
+Language packs and videos archives are tied to specific version of [ka-lite](https://pypi.org/project/ka-lite/).
+
+### Aflatoun (`/other/aflatoun`)
+
+Aflatoun is only available from this mirror. While it is based on [kalite](https://github.com/learningequality/ka-lite/), it includes numerous undocumented changes to the `kalite` code, templates and resources.
+
+* [`ka-lite-static-0.16.7b3.tar.gz`](http://download.kiwix.org/other/aflatoun/ka-lite-static-0.16.7b3.tar.gz) `55M`
+* [`content.tar.gz`](http://download.kiwix.org/other/aflatoun/content.tar.gz) `3.3G`
+* [`fr.zip`](http://download.kiwix.org/other/aflatoun/fr.zip) `944K`
+* [`en.zip`](http://download.kiwix.org/other/aflatoun/en.zip) `755K`
+
+### Wikifundi (`/other/wikifundi`)
+
+Wikifundi is based on Kiwix-specific archives for both parsoid and the content. The content package contains the PHP code (mediawiki), configuration and the database.
+
+* [`parsoid_2016-08.tar.bz2`](http://download.kiwix.org/other/wikifundi/parsoid_2016-08.tar.bz2) `39M`
+* [`en.africapack.kiwix.org_2017-01.tar.bz2`](http://download.kiwix.org/other/wikifundi/en.africapack.kiwix.org_2017-01.tar.bz2) `4.6G`
+* [`fr.africapack.kiwix.org_2017-01.tar.bz2`](http://download.kiwix.org/other/wikifundi/fr.africapack.kiwix.org_2017-01.tar.bz2) `3.8G`
+
+Installation instructions [on github](https://github.com/kiwix/wikifundi).
