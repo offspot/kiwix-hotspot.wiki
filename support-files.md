@@ -133,6 +133,12 @@ cp ../pi3/lib/modules/4.14.34-v7/kernel/fs/exfat/exfat.ko exfat_4.14.34-v7.ko
 tar cvf exfat_4.14.34.tar exfat_4.14.34*.ko
 ```
 
+## Imdisk Installer
+
+* [`/dev/imdiskinst.exe`](http://download.kiwix.org/dev/imdiskinst.exe) `368K`
+
+Stock copy of [ImDisk 2.0.9 installer](http://www.ltr-data.se/opencode.html/#ImDisk)
+
 ## Content-related (ansiblecube)
 
 Most content downloads are available through [our mirror](http://download.kiwix.org).
