@@ -139,6 +139,26 @@ tar cvf exfat_4.14.34.tar exfat_4.14.34*.ko
 
 Stock copy of [ImDisk 2.0.9 installer](http://www.ltr-data.se/opencode.html/#ImDisk)
 
+## Exfat-fuse
+
+* [`/dev/exfat-fuse-1.2.8-linux_x86_64.tar`](http://download.kiwix.org/dev/exfat-fuse-1.2.8-linux_x86_64.tar)
+
+Static version of [exfat-fuse](https://github.com/relan/exfat) binaries.
+
+### Compilation instructions
+
+``` sh
+sudo apt install autoconf automake pkg-config libfuse-dev gcc make
+wget https://github.com/relan/exfat/archive/master.zip
+unzip master.zip
+cd exfat-master
+FUSE_LIBS="/usr/lib/x86_64-linux-gnu/libfuse.a /usr/lib/x86_64-linux-gnu/libulockmgr.a -ldl -pthread" ./configure --prefix=`pwd`/dist
+make
+make install
+cd dist/sbin
+tar cf exfat-fuse-1.2.8-linux_x86_64.tar mount.exfat-fuse mkexfatfs exfatlabel exfatfsck dumpexfat
+```
+
 ## Content-related (ansiblecube)
 
 Most content downloads are available through [our mirror](http://download.kiwix.org).
