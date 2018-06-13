@@ -70,8 +70,9 @@ _Notes_:
 * Can Create a page.
 * Can edit a page in visual editor and save it.
 * Modifications are visible in the [Modifications récentes](http://fr.wikifundi.mybox.lan/wiki/Sp%C3%A9cial:Modifications_r%C3%A9centes).
-* Can Upload a file [Téléverser](http://fr.wikifundi.mybox.lan/wiki/Sp%C3%A9cial:T%C3%A9l%C3%A9verser)
+* Can Upload a file [Téléverser](http://fr.wikifundi.mybox.lan/wiki/Sp%C3%A9cial:T%C3%A9l%C3%A9verser) (between 2MiB and 5MiB)
 * Can display Wikifundi files: [Fichier:Welcome2WP_French_WEB.pdf](http://fr.wikifundi.mybox.lan/wiki/Fichier:Welcome2WP_French_WEB.pdf)
+* Can reuse an uploaded image.
 
 _Notes_:
 
@@ -86,6 +87,7 @@ _Notes_:
 * Can upload files to folders.
 * Folders browsable from UI.
 * Images, PDF and Files viewable and downloadable from UI.
+* Search can find uploaded files.
 
 _Notes_:
 
