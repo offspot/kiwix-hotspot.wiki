@@ -4,7 +4,7 @@ This document is a list of such files, their use and how to create/update them w
 
 ## QEMU kernel (pibox)
 
-* `/dev/pibox-installer-vexpress-boot.zip`
+* [`/dev/pibox-installer-vexpress-boot.zip`](http://download.kiwix.org/dev/pibox-installer-vexpress-boot.zip)
 
 Faster than the stock kernel on modern hosts.
 
@@ -14,15 +14,43 @@ See [README.md](https://framagit.org/ideascube/pibox-installer/blob/master/READM
 
 ## Static QEMU (pibox)
 
-* `/dev/qemu-2.12.0-linux-x86_64.tar.gz`
+* [`/dev/qemu-2.12.0-linux-x86_64.tar.gz`](http://download.kiwix.org/dev/qemu-2.12.0-linux-x86_64.tar.gz)
 
 Used in `.gitlab-ci.yml` to skip the compilation step of QEMU.
 
 Stock QEMU compiled statically for linux `x86_64`.
 
+## macOS QEMU
+
+* [`/dev/qemu-2.12.0_macOS.tar`](http://download.kiwix.org/dev/qemu-2.12.0_macOS.tar)
+
+Used in `.travis.yml` as part of macOS bundle. Travis would frequently fail to build due to timeouts in `brew install` or compilation of QEMU.
+
+``` sh
+brew update
+brew install qemu
+git clone https://github.com/auriamg/macdylibbundler/
+cd macdylibbundler/
+git checkout 84440587e1b2e4e9e0727cbba7a455b96820e40a
+make
+cd ..
+mkdir qemu
+cd qemu
+cp /usr/local/bin/qemu-img .
+cp /usr/local/bin/qemu-system-arm .
+chmod u+w qemu-img
+chmod u+w qemu-system-arm
+../macdylibbundler/dylibbundler -d . -p @executable_path/ -b -x ./qemu-system-arm  -x ./qemu-img
+chmod u-w qemu-img
+chmod u-w qemu-system-arm
+otool -L *
+cd ..
+tar cf qemu-2.12.0_macOS.tar qemu/
+``` 
+
 ## Custom `ideascube` build (ansiblecube)
 
-* `/dev/ideascube_0.37.2_armhf.deb`
+* [`/dev/ideascube_0.37.2_armhf.deb`](http://download.kiwix.org/dev/ideascube_0.37.2_armhf.deb)
 
 A deb of `ideascube` with our patches:
 
@@ -34,7 +62,7 @@ Use *rgaudin/ideascube* until those patches gets integrated upstream.
 
 ## Exfat Kernel modules (ansiblecube)
 
-* `/dev/exfat_4.14.34.tar`
+* [`/dev/exfat_4.14.34.tar`](http://download.kiwix.org/dev/exfat_4.14.34.tar)
 
 A pair of [exfat-nofuse](https://github.com/dorimanx/exfat-nofuse) kernel modules for the raspberryPi.
 
