@@ -219,19 +219,17 @@ Aflatoun is only available from this mirror. While it is based on [kalite](https
 
 Wikifundi is based on Kiwix-specific archives for both parsoid and the content. The content package contains the PHP code (mediawiki), configuration and the database.
 
-* [`parsoid_2016-08.tar.bz2`](http://download.kiwix.org/other/wikifundi/parsoid_2016-08.tar.bz2) `39M`
-* ~~[`en.africapack.kiwix.org_2017-01.tar.bz2`](http://download.kiwix.org/other/wikifundi/en.africapack.kiwix.org_2017-01.tar.bz2) `4.6G`~~
-* ~~[`fr.africapack.kiwix.org_2017-01.tar.bz2`](http://download.kiwix.org/other/wikifundi/fr.africapack.kiwix.org_2017-01.tar.bz2) `3.8G`~~
-* [`en.africapack.kiwix.org_2017-01.tar`](http://download.kiwix.org/other/wikifundi/en.africapack.kiwix.org_2017-01.tar) `5.9G`
-* [`fr.africapack.kiwix.org_2017-01.tar`](http://download.kiwix.org/other/wikifundi/fr.africapack.kiwix.org_2017-01.tar) `4.7G`
+* [`parsoid_2016-08.tar.bz2`](http://download.kiwix.org/other/wikifundi/parsoid_2016-08.tar.bz2) `48M`
+* [`en.africapack.kiwix.org_2017-01.tar.bz2`](http://download.kiwix.org/other/wikifundi/en.africapack.kiwix.org_2017-01.tar.bz2) `4.8G`
+* [`fr.africapack.kiwix.org_2017-01.tar.bz2`](http://download.kiwix.org/other/wikifundi/fr.africapack.kiwix.org_2017-01.tar.bz2) `3.9G`
 
-`fr.africapack.kiwix.org_2017-01.tar` is made from `fr.africapack.kiwix.org_2017-01.tar.bz2`. It's a non-compressed version which also renames the (14) files/folders which are [incompatible with ExFAT](https://kb.acronis.com/node/39790).
+`fr.africapack.kiwix.org_2017-01.tar,bz2` is made from `fr.africapack.kiwix.org_2017-01.tar.xz`. It's a bzip2-compressed version which also renames the (14) files/folders which are [incompatible with ExFAT](https://kb.acronis.com/node/39790).
 
 ``` sh
-tar xf fr.africapack.kiwix.org_2017-01.tar.bz2
+tar xf fr.africapack.kiwix.org_2017-01.tar.xz
 pax -M norm -rw -s '/[?<>\\:*|\"]/_/gp' fr.africapack.kiwix.org target-folder
 cd target-folder
-tar -cf fr.africapack.kiwix.org_2017-01.tar fr.africapack.kiwix.org
+tar -cjf fr.africapack.kiwix.org_2017-01.tar.bz2 fr.africapack.kiwix.org
 ```
 
 Installation instructions [on github](https://github.com/kiwix/wikifundi).
