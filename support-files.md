@@ -60,6 +60,12 @@ A deb of `ideascube` with our patches:
 
 Use *rgaudin/ideascube* until those patches gets integrated upstream.
 
+## Exfat-fuse (ansiblecube)
+
+* [`/dev/exfat-utils_1.2.8-1_armhf.deb`](http://download.kiwix.org/dev/exfat-utils_1.2.8-1_armhf.deb)
+
+Stock copy of [debian bower package](https://packages.debian.org/buster/armhf/exfat-utils/download) as stretch version is obsolete and fetching directly from archive sometimes fail.
+
 ## Exfat Kernel modules (ansiblecube)
 
 * [`/dev/exfat_4.14.34.tar`](http://download.kiwix.org/dev/exfat_4.14.34.tar)
@@ -190,6 +196,13 @@ tar cf exfat-fuse-1.2.8-linux_x86_64.tar mount.exfat-fuse mkexfatfs exfatlabel e
 ## Content-related (ansiblecube)
 
 Most content downloads are available through [our mirror](http://download.kiwix.org).
+
+__Note__: When creating `tar` archive, __exclude symlinks__ (and hard links) as those are not supported on ExFAT.
+
+``` sh
+find . -type l
+find . -type l | while read f; do /bin/cp -rf --remove-destination $(readlink -f $(find . -wholename "${f}")) "${f}";done;
+```
 
 ### Ka-Lite (`/other/kalite`)
 
