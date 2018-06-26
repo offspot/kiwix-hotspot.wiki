@@ -60,6 +60,14 @@ A deb of `ideascube` with our patches:
 
 Use *rgaudin/ideascube* until those patches gets integrated upstream.
 
+## xz 5.2.4
+
+* [`/dev/xz-5.2.4.tar.gz`](http://download.kiwix.org/dev/xz-5.2.4.tar.gz)
+
+Used only in linux's build `.travis.yml`: the build system is trusty (14.04) due to the `py34` requirement but trust's LZMA library is too old. See #176.
+
+Stock copy of [lzmautils](https://sourceforge.net/projects/lzmautils/files/)'s distribution on sourceforge. SF raises frequent download issues from travis.
+
 ## Exfat-fuse (ansiblecube)
 
 * [`/dev/exfat-utils_1.2.8-1_armhf.deb`](http://download.kiwix.org/dev/exfat-utils_1.2.8-1_armhf.deb)
