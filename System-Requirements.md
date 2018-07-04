@@ -23,6 +23,8 @@ ExFAT Support is required in order to mount `/data` partition on the host. If yo
 
 When using pibox __outside a GUI session__, chances are that the default Polkit or PolicyKit (Polkit ancestor) rules would prevent you from setting-up and mounting loop devices.
 
+__Note__: Change the group or user to assign privileges to.
+
 If using __Polkit__, edit `/etc/polkit-1/rules.d/10-udisks2.rules`
 
 ```
@@ -31,17 +33,17 @@ polkit.addRule(function(action, subject) {
          action.id == "org.freedesktop.udisks2.filesystem-mount" ||
          action.id == "org.freedesktop.udisks2.loop-setup" ||
          action.id == "org.freedesktop.udisks2.loop-delete-others") &&
-		subject.isInGroup("www-data") {
+		subject.isInGroup("somegroup") {
         return polkit.Result.YES;
     }
 });
 ```
 
-If using __PolicyKit__ (Ubuntu <= 16.04), edit `/etc/polkit-1/localauthority/50-local.d/10-udisks.pkla`
+If using __PolicyKit__ (Ubuntu), edit `/etc/polkit-1/localauthority/50-local.d/10-udisks.pkla`.
 
 ```
 [udisks2]
-Identity=unix-group:www-data
+Identity=unix-group:somegroup,unix-user:myuser
 Action=org.freedesktop.udisks2.filesystem-mount;org.freedesktop.udisks2.filesystem-mount-system;org.freedesktop.udisks2.loop-setup;org.freedesktop.udisks2.loop-delete-others
 ResultAny=yes
 ```
