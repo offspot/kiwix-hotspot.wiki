@@ -43,7 +43,8 @@ If using __PolicyKit__ (Ubuntu), edit `/etc/polkit-1/localauthority/50-local.d/1
 
 ```
 [udisks2]
-Identity=unix-group:somegroup,unix-user:myuser
+#Identity=unix-group:somegroup
+Identity=unix-user:myuser
 Action=org.freedesktop.udisks2.filesystem-mount;org.freedesktop.udisks2.filesystem-mount-system;org.freedesktop.udisks2.loop-setup;org.freedesktop.udisks2.loop-delete-others
 ResultAny=yes
 ```
