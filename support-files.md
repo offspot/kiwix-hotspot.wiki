@@ -2,6 +2,13 @@
 
 This document is a list of such files, their use and how to create/update them when that's available.
 
+## Bare copies
+
+* [`/dev/qemu-w32-setup-20180430.exe`](https://qemu.weilnetz.de/w32/2018/qemu-w32-setup-20180430.exe)
+* [`/dev/qemu-w64-setup-20180430.exe`](https://qemu.weilnetz.de/w64/2018/qemu-w64-setup-20180430.exe)
+* [`/dev/7z920_extra.7z`](https://www.7-zip.org/a/7z920_extra.7z)
+* [`/dev/7z1805-extra.7z`](https://www.7-zip.org/a/7z1805-extra.7z)
+
 ## QEMU kernel (pibox)
 
 * [`/dev/pibox-installer-vexpress-boot.zip`](http://download.kiwix.org/dev/pibox-installer-vexpress-boot.zip)
