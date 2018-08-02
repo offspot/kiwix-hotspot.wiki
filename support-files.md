@@ -4,10 +4,16 @@ This document is a list of such files, their use and how to create/update them w
 
 ## Bare copies
 
+Following are files publicly available from their upstream source which we copied into our mirror to prevent network issues during builds (CI or image).
+
 * [`/dev/qemu-w32-setup-20180430.exe`](https://qemu.weilnetz.de/w32/2018/qemu-w32-setup-20180430.exe)
 * [`/dev/qemu-w64-setup-20180430.exe`](https://qemu.weilnetz.de/w64/2018/qemu-w64-setup-20180430.exe)
 * [`/dev/7z920_extra.7z`](https://www.7-zip.org/a/7z920_extra.7z)
 * [`/dev/7z1805-extra.7z`](https://www.7-zip.org/a/7z1805-extra.7z)
+* [`/dev/pygi-aio-3.18.2_rev12-setup_549872deadabb77a91efbc56c50fe15f969e5681.exe`](https://sourceforge.net/projects/pygobjectwin32/files/pygi-aio-3.18.2_rev12-setup_549872deadabb77a91efbc56c50fe15f969e5681.exe/download)
+* [`/dev/parsoid_0.9.0.tar.gz`](https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/services/parsoid/+archive/v0.9.0.tar.gz)
+* [`/dev/mediawiki-1.31.0-rc.0.tar.gz`](https://releases.wikimedia.org/mediawiki/1.31/mediawiki-1.31.0-rc.0.tar.gz)
+* [`/dev/composer_1.6.5.phar`](https://getcomposer.org/download/1.6.5/composer.phar)
 
 ## QEMU kernel (pibox)
 
@@ -54,6 +60,29 @@ otool -L *
 cd ..
 tar cf qemu-2.12.0_macOS.tar qemu/
 ``` 
+
+## Python 3.6 formulas for brew
+
+* [`/dev/brew-py36.zip`](http://download.kiwix.org/dev/brew-py36.zip)
+
+On travis, Python needs to be installed via brew (for pygobject3). Brew does not provide a way to pick the python version and always uses the latest stable one (3.7.0 now).
+
+Since pyinstaller is not yet 3.7 compatible, we have to use python 3.6.5 and, for that, change the brew formulas of python and some dependencies.
+
+We used to do a `git checkout ` into `` but now that travis updated its base macos image, this commit is beyond the limited history.
+
+```
+cd /usr/local/Homebrew/Library/Taps/homebrew/homebrew-core
+zip brew-py36.zip Formula/python.rb Formula/pygobject.rb Formula/gtk+.rb Formula/glib.rb Formula/adwaita-icon-theme.rb
+```
+
+## GoRC
+
+* [`/dev/GoRC.exe`](http://download.kiwix.org/dev/GoRC.exe)
+
+Stock copy of the binary (GoRC.exe) from http://www.godevtool.com/Gorc.zip
+
+Used to compile resource file for Windows.
 
 ## Custom `ideascube` build (ansiblecube)
 
