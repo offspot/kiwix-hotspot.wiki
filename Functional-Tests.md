@@ -17,12 +17,12 @@ From now on, we'll assume the image was created with project name `mybox`.
 * WiFi network name `mybox` is present
 * WiFi network is __open__ (**depends**)
 * WiFi network is __protected__ and work with *defined password* (**depends**)
-* Navigating to http://kiwix.org should redirect to http://mybox.lan
-* Navigating to https://facebook.com should display an error and offer to open the *Network Authentication Page* or redirect to http://mybox.lan (depending on browser).
+* Navigating to http://kiwix.org should redirect to http://mybox.hotspot
+* Navigating to https://facebook.com should display an error and offer to open the *Network Authentication Page* or redirect to http://mybox.hotspot (depending on browser).
 
 ## Ideascube
 
-* Available at http://mybox.lan/.
+* Available at http://mybox.hotspot/.
 * Favicon is visible and is the one configured (**depends**).
 * Top-left logo is the one configured (**depends**).
 * Custom CSS file has been applied (**depends**).
@@ -30,31 +30,31 @@ From now on, we'll assume the image was created with project name `mybox`.
 * Login to ideascube works with *defined username and password* (**depends**).
 * Login to ideascube works with `admin/admin` (**depends**).
 * Lists all the configured contents:
- * Khanacademy pointing to http://khanacademy.mybox.lan/ (**depends**).
- * Aflatoun pointing to http://aflatoun.mybox.lan/ (**depends**).
- * Wikifundi `fr` pointing to http://fr.wikifundi.mybox.lan/ (**depends**).
- * Wikifundi `en` pointing to http://en.wikifundi.mybox.lan/ (**depends**).
- * Edupi pointing to http://edupi-one.lan/ (**depends**).
- * Every ZIMs (one card per ZIM) pointing to http://kiwix.mybox.lan/zim-id/ (**depends**).
+ * Khanacademy pointing to http://khanacademy.mybox.hotspot/ (**depends**).
+ * Aflatoun pointing to http://aflatoun.mybox.hotspot/ (**depends**).
+ * Wikifundi `fr` pointing to http://fr.wikifundi.mybox.hotspot/ (**depends**).
+ * Wikifundi `en` pointing to http://en.wikifundi.mybox.hotspot/ (**depends**).
+ * Edupi pointing to http://edupi-one.hotspot/ (**depends**).
+ * Every ZIMs (one card per ZIM) pointing to http://kiwix.mybox.hotspot/zim-id/ (**depends**).
 
 ## KhanAcademy
  
-* Available at http://khanacademy.mybox.lan/.
+* Available at http://khanacademy.mybox.hotspot/.
 * Can login with *defined username and password* or `admin/admin` (**depends**).
 * Select language from bottom-left.
-* Videos are present and playing ([sample](http://khanacademy.mybox.lan/learn/khan/math/early-math/cc-early-math-counting-topic/cc-early-math-counting/counting-with-small-numbers/)).
+* Videos are present and playing ([sample](http://khanacademy.mybox.hotspot/learn/khan/math/early-math/cc-early-math-counting-topic/cc-early-math-counting/counting-with-small-numbers/)).
 
 * Databases on `/data/kalite/database/content_khan_en.sqlite`, `/data/kalite/database/content_khan_fr.sqlite` and `/data/kalite/database/data.sqlite`.
 * Files (video) stored on `/data/kalite/content/`.
 
 ## Aflatoun
  
-* Available at http://aflatoun.mybox.lan/.
+* Available at http://aflatoun.mybox.hotspot/.
 * Can login with *defined username and password* or `admin/admin` (**depends**).
 * Select language from bottom-left.
-* PDF are present and opening ([sample fr](http://aflatoun.orange-one.lan/learn/khan/Les-Series-Aflatoun/Plan-de-lecon-4eme-niveau/faafl41/02FAAfl41-1PlandeCours/)).
-* Videos are present and playing ([sample fr](http://aflatoun.orange-one.lan/learn/khan/Les-Series-Aflatoun/Plan-de-lecon-4eme-niveau/faafl41-4/04fa-image-theatre/)).
-* Audios are present and playing ([sample fr](http://aflatoun.orange-one.lan/learn/khan/Modules-de-support-pour-la-formation-continue/01fr-les-origines-de-aflatoun/04-fr01-interview/)).
+* PDF are present and opening ([sample fr](http://aflatoun.orange-one.hotspot/learn/khan/Les-Series-Aflatoun/Plan-de-lecon-4eme-niveau/faafl41/02FAAfl41-1PlandeCours/)).
+* Videos are present and playing ([sample fr](http://aflatoun.orange-one.hotspot/learn/khan/Les-Series-Aflatoun/Plan-de-lecon-4eme-niveau/faafl41-4/04fa-image-theatre/)).
+* Audios are present and playing ([sample fr](http://aflatoun.orange-one.hotspot/learn/khan/Modules-de-support-pour-la-formation-continue/01fr-les-origines-de-aflatoun/04-fr01-interview/)).
 
 _Notes_:
 
@@ -63,15 +63,15 @@ _Notes_:
 
 ## Wikifundi
 
-* Available at http://fr.wikifundi.mybox.lan/ (**depends**).
-* Available at http://fr.wikifundi.mybox.lan/ (**depends**).
+* Available at http://fr.wikifundi.mybox.hotspot/ (**depends**).
+* Available at http://fr.wikifundi.mybox.hotspot/ (**depends**).
 * Can **not** make edits anonymously.
 * Can create a User Account.
 * Can Create a page.
 * Can edit a page in visual editor and save it.
-* Modifications are visible in the [Modifications récentes](http://fr.wikifundi.mybox.lan/wiki/Sp%C3%A9cial:Modifications_r%C3%A9centes).
-* Can Upload a file [Téléverser](http://fr.wikifundi.mybox.lan/wiki/Sp%C3%A9cial:T%C3%A9l%C3%A9verser) (between 2MiB and 5MiB)
-* Can display Wikifundi files: [Fichier:Welcome2WP_French_WEB.pdf](http://fr.wikifundi.mybox.lan/wiki/Fichier:Welcome2WP_French_WEB.pdf)
+* Modifications are visible in the [Modifications récentes](http://fr.wikifundi.mybox.hotspot/wiki/Sp%C3%A9cial:Modifications_r%C3%A9centes).
+* Can Upload a file [Téléverser](http://fr.wikifundi.mybox.hotspot/wiki/Sp%C3%A9cial:T%C3%A9l%C3%A9verser) (between 2MiB and 5MiB)
+* Can display Wikifundi files: [Fichier:Welcome2WP_French_WEB.pdf](http://fr.wikifundi.mybox.hotspot/wiki/Fichier:Welcome2WP_French_WEB.pdf)
 * Can reuse an uploaded image.
 
 _Notes_:
@@ -81,8 +81,8 @@ _Notes_:
 
 ## EduPi
 
-* Available at http://edupi.mybox.lan/.
-* Can login at http://edupi.mybox.lan/custom/ with *defined username and password* or `admin/admin` (**depends**).
+* Available at http://edupi.mybox.hotspot/.
+* Can login at http://edupi.mybox.hotspot/custom/ with *defined username and password* or `admin/admin` (**depends**).
 * Can create folders.
 * Can upload files to folders.
 * Folders browsable from UI.
@@ -91,15 +91,15 @@ _Notes_:
 
 _Notes_:
 
-* [sys-info](http://edupi.orange-one.lan/custom/#sysinfo) displays available space on `/` partition while the content is actually on `/data/edupi` so its information is irrelevant.
+* [sys-info](http://edupi.orange-one.hotspot/custom/#sysinfo) displays available space on `/` partition while the content is actually on `/data/edupi` so its information is irrelevant.
 * Database on `/data/edupi/database/db.sqlite3`.
 * Files stored on `/data/edupi/media`.
 
 ## ZIM Files
 
-* Kiwix index available at http://kiwix.mybox.lan/.
+* Kiwix index available at http://kiwix.mybox.hotspot/.
 * Kiwix index shows proper meta data (name, description, size, icon).
-* ZIM file available at http://kiwix.mybox.lan/zim-id/.
+* ZIM file available at http://kiwix.mybox.hotspot/zim-id/.
 * ZIM file works properly.
 * Title Autocomplete in search bar works properly.
 * Full text search works properly (**depends on ZIM**).
