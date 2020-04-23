@@ -12,7 +12,7 @@ The RasClock needs to be configured the very first time it is used (or whenever 
 
 # Configuring the clock (once)
 
-![page_rasclock-install](/uploads/58643dc1b24890a6baf6ab9693bc58ef/page_rasclock-install.jpg)
+[[page_rasclock-install.jpg]]
 
 1. Buy a RasClock module and a battery if not provided.
 1. Insert the battery into the module, matching the `+` on both the module and the battery (the larger side of the battery facing you).
@@ -21,6 +21,6 @@ The RasClock needs to be configured the very first time it is used (or whenever 
 1. Connect to it via WiFi or Ethernet and access http://time.kiwix-plug.hotspot, replacing `kiwix-plug` with the name of your image.
 1. Follow the instructions: if both time (System and Hardware) are OK, then you're good to go. If not, choose either Online or Offline mode depending on whether your Pi is connected to Internet or not.
 
-![clock](/uploads/2c8075319cbc4094474ed3ed8b5dd989/clock.png)
+[[clock.png]]
 
 **Note:** You can configure a clock on a Pi and install it on another Pi later. Configuration is just a matter of saving a reference time in the module.
