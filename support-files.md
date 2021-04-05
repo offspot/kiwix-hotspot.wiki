@@ -8,6 +8,8 @@ Following are files publicly available from their upstream source which we copie
 
 * [`/dev/qemu-w32-setup-20180430.exe`](https://qemu.weilnetz.de/w32/2018/qemu-w32-setup-20180430.exe)
 * [`/dev/qemu-w64-setup-20180430.exe`](https://qemu.weilnetz.de/w64/2018/qemu-w64-setup-20180430.exe)
+* [`/dev/qemu-w32-setup-20210203.exe`](https://qemu.weilnetz.de/w32/2021/qemu-w32-setup-20210203.exe)
+* [`/dev/qemu-w64-setup-20210203.exe`](https://qemu.weilnetz.de/w64/2021/qemu-w64-setup-20210203.exe)
 * [`/dev/7z920_extra.7z`](https://www.7-zip.org/a/7z920_extra.7z)
 * [`/dev/7z1805-extra.7z`](https://www.7-zip.org/a/7z1805-extra.7z)
 * [`/dev/pygi-aio-3.18.2_rev12-setup_549872deadabb77a91efbc56c50fe15f969e5681.exe`](https://sourceforge.net/projects/pygobjectwin32/files/pygi-aio-3.18.2_rev12-setup_549872deadabb77a91efbc56c50fe15f969e5681.exe/download)
@@ -18,6 +20,7 @@ Following are files publicly available from their upstream source which we copie
 ## QEMU kernel (pibox)
 
 * [`/dev/pibox-installer-vexpress-boot.zip`](http://download.kiwix.org/dev/pibox-installer-vexpress-boot.zip)
+* [`/dev/hotspot-vexpress-boot-5.10.zip`](http://download.kiwix.org/dev/hotspot-vexpress-boot-5.10.zip)
 
 Faster than the stock kernel on modern hosts.
 
@@ -28,14 +31,27 @@ See [README.md](https://framagit.org/ideascube/pibox-installer/blob/master/READM
 ## Static QEMU (pibox)
 
 * [`/dev/qemu-2.12.0-linux-x86_64.tar.gz`](http://download.kiwix.org/dev/qemu-2.12.0-linux-x86_64.tar.gz)
+* [`/dev/qemu-5.2.0-linux-x86_64.tar.gz`](http://download.kiwix.org/dev/qemu-5.2.0-linux-x86_64.tar.gz)
 
 Used in `.gitlab-ci.yml` to skip the compilation step of QEMU.
 
 Stock QEMU compiled statically for linux `x86_64`.
 
+```
+./configure --target-list=arm-softmmu \
+    --disable-debug-info \
+    --enable-system \
+    --enable-tools \
+    --disable-werror \
+    --disable-linux-user \
+    --static
+```
+
+Following dependencies needed (alpine) `make samurai perl python3 gcc libc-dev pkgconf linux-headers glib-dev glib-static zlib-dev zlib-static apk add bash xz git patch pixman-dev pixman-static`
 ## macOS QEMU
 
 * [`/dev/qemu-2.12.0_macOS.tar`](http://download.kiwix.org/dev/qemu-2.12.0_macOS.tar)
+* [`/dev/qemu-5.2.0_macOS.tar`](http://download.kiwix.org/dev/qemu-5.2.0_macOS.tar)
 
 Used in `.travis.yml` as part of macOS bundle. Travis would frequently fail to build due to timeouts in `brew install` or compilation of QEMU.
 
