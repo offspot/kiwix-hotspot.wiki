@@ -28,6 +28,21 @@ Support up to 4 cores and 30GiB or RAM.
 
 See [README.md](https://framagit.org/ideascube/pibox-installer/blob/master/README.md) for details on how to update it.
 
+## Static aria2c (linux)
+
+`docker run -v $(pwd):/data -it ubuntu bash`
+
+```
+apt-get update
+apt-get install -y build-essential make libgnutls28-dev nettle-dev libgmp-dev libssh2-1-dev libc-ares-dev libxml2-dev zlib1g-dev libsqlite3-dev pkg-config curl
+cd /data
+tar xf aria2-1.35.0.tar.bz2
+cd aria2-1.35.0
+./configure --prefix /data/dist --with-ca-bundle='/etc/ssl/certs/ca-certificates.crt' ARIA2_STATIC=yes
+make
+make install
+```
+
 ## Static QEMU (pibox)
 
 * [`/dev/qemu-2.12.0-linux-x86_64.tar.gz`](http://download.kiwix.org/dev/qemu-2.12.0-linux-x86_64.tar.gz)
