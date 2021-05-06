@@ -26,7 +26,11 @@ Faster than the stock kernel on modern hosts.
 
 Support up to 4 cores and 30GiB or RAM.
 
-See [README.md](https://framagit.org/ideascube/pibox-installer/blob/master/README.md) for details on how to update it.
+This vexpress boot can be compiled on linux using make-vexpress-boot python3 script.
+
+requirements: `zip git bc bison flex libssl-dev make libc6-dev libncurses5-dev crossbuild-essential-armhf`
+
+run: `python3 make-vexpress-boot`
 
 ## Static aria2c (linux)
 
